@@ -33,28 +33,24 @@ export default function Inicio() {
 
       <Portada />
 
-      <section className="fundido contenedor py-14 md:py-[86px]">
-        <h2 className="mb-9 text-center text-[29px] font-bold tracking-tight md:text-[35px]">
-          <span className="metal inline-block">Nuestros valores</span>
-        </h2>
-        <Valores
-          valores={[
-            { titulo: "Calidad", texto: "Materiales de primera calidad y acabados impecables" },
-            { titulo: "Personalización", texto: "Diseños adaptados a tus necesidades específicas" },
-            { titulo: "Confianza", texto: "Compromisos claros que se cumplen" },
-            { titulo: "Experiencia", texto: "Más de 20 años en el oficio" },
-          ]}
-        />
-      </section>
+      <Valores
+        titulo="Nuestros valores"
+        valores={[
+          { titulo: "Calidad", texto: "Materiales de primera calidad y acabados impecables" },
+          { titulo: "Personalización", texto: "Diseños adaptados a tus necesidades específicas" },
+          { titulo: "Confianza", texto: "Compromisos claros que se cumplen" },
+          { titulo: "Experiencia", texto: "Más de 20 años en el oficio" },
+        ]}
+      />
 
-      <section className="fundido bg-tarjeta py-10 text-center">
-        <div className="contenedor">
-          <h2 className="text-[22px] font-bold text-oro md:text-[28px]">Confían en nosotros</h2>
-          <Clientes />
-          <p className="mt-6 text-sm font-semibold text-suave">
+      <section className="sombra contenedor pt-24 md:pt-40">
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
+          <h2 className="titulo-seccion">Confían en nosotros</h2>
+          <p className="max-w-[20rem] text-lg leading-snug text-suave">
             Además de escuelas de gobierno y clínicas privadas
           </p>
         </div>
+        <Clientes />
       </section>
 
       <Llamada
