@@ -33,6 +33,7 @@ import barandales3d from "@/img/barandales-3d.jpg";
 import escalera3d from "@/img/escalera-3d.jpg";
 import caracol3d from "@/img/escalera-caracol-3d.jpg";
 import marmita3d from "@/img/marmita-3d.jpg";
+import repisa3d from "@/img/repisa-3d.jpg";
 import trompo3d from "@/img/trompo-3d.jpg";
 
 /**
@@ -74,5 +75,6 @@ export const fotos: Record<string, StaticImageData | undefined> = {
   "escalera-barandales": escalera3d,
   "escalera-caracol": caracol3d,
   marmita: marmita3d,
+  "repisa-mural": repisa3d,
   "trompo-pastor": trompo3d,
 };
