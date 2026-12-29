@@ -1,4 +1,5 @@
 import { Boton } from "@/components/boton";
+import { Clientes } from "@/components/clientes";
 import { Llamada } from "@/components/llamada";
 import { Valores } from "@/components/valores";
 import { negocio, urlSitio } from "@/lib/negocio";
@@ -62,11 +63,8 @@ export default function Inicio() {
       <section className="bg-tarjeta py-10 text-center">
         <div className="contenedor">
           <h2 className="text-[22px] font-bold text-oro md:text-[28px]">Confían en nosotros</h2>
-          <ul className="mt-3 flex flex-col justify-center text-xl font-semibold md:flex-row md:text-2xl">
-            <li>House Roll</li>
-            <li className="md:before:mx-4 md:before:content-['·']">Kabuki Sushi</li>
-          </ul>
-          <p className="mt-4 text-sm font-semibold text-suave">
+          <Clientes />
+          <p className="mt-6 text-sm font-semibold text-suave">
             Además de escuelas de gobierno y clínicas privadas
           </p>
         </div>
