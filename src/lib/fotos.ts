@@ -29,9 +29,10 @@ import planchaIndustrial from "@/img/plancha-industrial-1.jpg";
 import tubosApoyo from "@/img/tubos-apoyo-1.jpg";
 import vitrinaCurva from "@/img/vitrina-curva-1.jpg";
 import vitrinaNormal from "@/img/vitrina-normal-1.jpg";
+import trompo3d from "@/img/trompo-3d.jpg";
 
 /**
- * Foto de cada producto, por su id en catalogo.ts. Son imágenes ilustrativas hechas con IA:
+ * Foto de cada producto, por su id en catalogo.ts. Son imágenes ilustrativas hechas con IA o en 3D:
  * al tener la foto real, se reemplaza el archivo en src/img. Sin foto, el producto sale en la lista de texto.
  */
 export const fotos: Record<string, StaticImageData | undefined> = {
@@ -65,4 +66,5 @@ export const fotos: Record<string, StaticImageData | undefined> = {
   plancha: planchaIndustrial,
   asador: asadorIndustrial,
   "horno-conveccion": hornoConveccion,
+  "trompo-pastor": trompo3d,
 };
