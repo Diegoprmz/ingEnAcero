@@ -1,4 +1,5 @@
 import { Clientes } from "@/components/clientes";
+import { Especialidades } from "@/components/especialidades";
 import { Llamada } from "@/components/llamada";
 import { Portada } from "@/components/portada/portada";
 import { Valores } from "@/components/valores";
@@ -32,6 +33,8 @@ export default function Inicio() {
       />
 
       <Portada />
+
+      <Especialidades />
 
       <Valores
         titulo="Nuestros valores"
