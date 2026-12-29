@@ -1,6 +1,6 @@
-import { Boton } from "@/components/boton";
 import { Clientes } from "@/components/clientes";
 import { Llamada } from "@/components/llamada";
+import { Portada } from "@/components/portada/portada";
 import { Valores } from "@/components/valores";
 import { negocio, urlSitio } from "@/lib/negocio";
 
@@ -31,20 +31,7 @@ export default function Inicio() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datosNegocio) }}
       />
 
-      <section className="relative flex min-h-[560px] items-center md:min-h-[720px]">
-        {/* Aquí va la foto del taller. Al ponerla, quitar la leyenda de abajo. */}
-        <div aria-hidden className="acero absolute inset-0" />
-        <div className="contenedor relative text-center">
-          <h1 className="mx-auto max-w-[1000px] text-[39px] leading-[1.17] font-bold tracking-tight md:text-[66px]">
-            <span className="metal">Fabricamos equipos en acero inoxidable</span>
-          </h1>
-          <p className="mt-5 text-base md:text-[21px]">A la medida de tus necesidades</p>
-          <Boton href="/contacto" className="mt-5">
-            Solicita tu cotización
-          </Boton>
-          <p className="mt-5 text-[11px] text-suave">Foto de fondo: taller</p>
-        </div>
-      </section>
+      <Portada />
 
       <section className="contenedor py-14 md:py-[86px]">
         <h2 className="mb-9 text-center text-[29px] font-bold tracking-tight md:text-[35px]">
