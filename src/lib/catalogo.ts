@@ -2,8 +2,6 @@ export type Producto = {
   id: string;
   nombre: string;
   descripcion: string;
-  /** Ruta de la foto dentro de /public, por ejemplo "/fotos/fregadero.jpg". */
-  foto?: string;
 };
 
 export type Categoria = { nombre: string; productos: Producto[] };
