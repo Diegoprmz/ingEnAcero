@@ -1,59 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-fondo: #111213;
-  --color-barra: #0a0b0c;
-  --color-tarjeta: #17181a;
-  --color-linea: #27292c;
-  --color-azul: #0e9df5;
-  --color-oro: #f2c94c;
+  --color-fondo: #0a0a0b;
+  --color-linea: #2b2a28;
+  --color-oro: #c9a96a;
   --color-oro-claro: #e6d3a8;
-  --color-texto: #f4f5f6;
-  --color-suave: #a0a3a8;
+  --color-texto: #eeece7;
+  --color-suave: #a7a39b;
+  /* Lámina clara: la sección de día entre las oscuras */
+  --color-lamina: #cfd1d1;
+  --color-tinta: #141414;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-}
-
-@theme {
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
-  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-
-  --animate-onda: onda 650ms ease-out forwards;
-
-  @keyframes onda {
-    from {
-      transform: scale(0);
-    }
-    to {
-      transform: scale(1);
-      opacity: 0;
-    }
-  }
-
-  @keyframes shimmer-slide {
-    to {
-      transform: translate(calc(100cqw - 100%), 0);
-    }
-  }
-
-  @keyframes spin-around {
-    0% {
-      transform: translateZ(0) rotate(0);
-    }
-    15%,
-    35% {
-      transform: translateZ(0) rotate(90deg);
-    }
-    65%,
-    85% {
-      transform: translateZ(0) rotate(270deg);
-    }
-    100% {
-      transform: translateZ(0) rotate(360deg);
-    }
-  }
+  --font-sans: var(--font-fira), system-ui, sans-serif;
+  --font-titulo: var(--font-garamond), Georgia, serif;
 }
 
 @layer base {
@@ -67,8 +28,16 @@
     color: var(--color-texto);
   }
 
+  h1,
+  h2 {
+    font-family: var(--font-titulo);
+    font-weight: 500;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-azul);
+    outline: 2px solid var(--color-oro);
     outline-offset: 3px;
   }
 
@@ -88,112 +57,188 @@
   }
 }
 
-/* Degradado metálico de los títulos */
-@utility metal {
-  background-image: linear-gradient(90deg, #70757c, #dcdee1 55%, #969a9f);
-  background-clip: text;
-  color: transparent;
-}
-
-/* Acero cepillado del título, con un reflejo que lo cruza cada pocos segundos */
-@utility acero-pulido {
-  background-image:
-    linear-gradient(105deg, transparent 42%, #fff 49%, #fff3d6 51%, transparent 58%),
-    linear-gradient(180deg, #f7f8f9 12%, #b4bac0 58%, #dfe2e5 88%);
-  background-size:
-    300% 100%,
-    100% 100%;
-  background-position:
-    100% 0,
-    0 0;
-  background-repeat: no-repeat;
-  background-clip: text;
-  color: transparent;
-  animation: reflejo 7s ease-in-out 1.5s infinite;
-}
-
-@keyframes reflejo {
-  35%,
-  100% {
-    background-position:
-      0% 0,
-      0 0;
-  }
-}
-
-/* Grafito con luz cálida de taller */
-@utility fondo-portada {
-  background-color: var(--color-fondo);
-  background-image:
-    radial-gradient(60% 45% at 50% 100%, rgb(201 169 106 / 0.2), transparent),
-    radial-gradient(90% 70% at 50% 0%, #26282b, transparent),
-    linear-gradient(180deg, #17181a, var(--color-fondo));
+@utility titulo-seccion {
+  font-size: clamp(2.125rem, 4.2vw, 3.75rem);
 }
 
 /*
- * Entrada y salida de cada sección ligadas al scroll. Es CSS nativo: donde no
- * hay soporte, la sección se ve normal y nunca queda oculta.
+ * Fundido a sombra ligado al scroll. Es CSS nativo: donde no hay soporte, o si
+ * la persona pidió menos movimiento, todo se ve iluminado y nada queda oculto.
  */
-@utility fundido {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation:
-        fundido-entrar linear backwards,
-        fundido-salir linear forwards;
-      animation-timeline: view(), view();
-      animation-range:
-        entry 0% entry 32vh,
-        exit calc(100% - 34vh) exit calc(100% - 5rem);
-    }
-  }
-}
 
-@utility fundido-salida {
+/* Cada sección sale de la sombra al entrar y vuelve a ella al irse */
+@utility sombra {
+  position: relative;
+
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      animation: fundido-salir linear forwards;
-      animation-timeline: view();
-      animation-range: exit calc(100% - 45vh) exit calc(100% - 5rem);
+      view-timeline: --seccion;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: var(--color-fondo);
+        opacity: 0;
+        animation:
+          desde-sombra linear backwards,
+          a-sombra linear forwards;
+        animation-timeline: --seccion, --seccion;
+        animation-range:
+          entry 0% entry 45vh,
+          exit calc(100% - 55vh) exit calc(100% - 7rem);
+      }
     }
   }
 }
 
 /* Los títulos de página ya están arriba al cargar: se miden desde el inicio del scroll */
-@utility fundido-encabezado {
+@utility sombra-encabezado {
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      animation: fundido-salir linear forwards;
+      animation: apagar linear forwards;
       animation-timeline: scroll(root);
-      animation-range: 0px 260px;
+      animation-range: 40px 340px;
     }
   }
 }
 
-@keyframes fundido-entrar {
+@keyframes desde-sombra {
   from {
-    opacity: 0;
-    transform: translateY(56px);
+    opacity: 1;
   }
 }
 
-@keyframes fundido-salir {
+@keyframes a-sombra {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apagar {
   to {
     opacity: 0;
-    transform: translateY(-32px);
   }
 }
 
-/* Fondo de acero de los espacios que esperan foto */
-@utility acero {
-  background-image: linear-gradient(
-    180deg,
-    #1e2326,
-    #2a2e36 25%,
-    #3c434b 45%,
-    #2a2e36 62%,
-    #17191c 82%,
-    #0f1011
-  );
+/*
+ * Portada: la escena se queda fija mientras la sombra cruza el mueble de
+ * izquierda a derecha, deja solo el filo y termina en negro.
+ */
+@layer components {
+  .escena-fija {
+    position: relative;
+  }
+
+  .escena-frase {
+    padding-block: 3rem;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .escena {
+        height: 300svh;
+        view-timeline: --escena;
+      }
+
+      .escena-fija {
+        position: sticky;
+        top: 4rem;
+        height: calc(100svh - 4rem);
+      }
+
+      .escena-frase {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        padding-block: 0;
+        pointer-events: none;
+      }
+
+      .escena-titulo,
+      .escena-luz,
+      .escena-filo,
+      .escena-mueble,
+      .escena-frase,
+      .escena-paso {
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --escena;
+      }
+
+      .escena-titulo,
+      .escena-luz {
+        mask-image: linear-gradient(100deg, transparent 36%, #000 64%);
+        mask-size: 300% 100%;
+        mask-repeat: no-repeat;
+        animation-name: cruza-sombra;
+      }
+
+      .escena-titulo {
+        animation-range: contain 3% contain 34%;
+      }
+
+      .escena-luz {
+        animation-range: contain 8% contain 48%;
+      }
+
+      .escena-mueble {
+        animation-name: acercar;
+        animation-range: contain 0% contain 100%;
+      }
+
+      .escena-filo {
+        animation-name: apagar;
+        animation-range: contain 86% contain 100%;
+      }
+
+      .escena-frase {
+        animation-name: apagar;
+        animation-range: contain 84% contain 99%;
+      }
+
+      .escena-paso {
+        animation-name: encender;
+        animation-range: contain calc(42% + var(--i) * 9%) contain calc(52% + var(--i) * 9%);
+      }
+
+      @media (width >= 64rem) {
+        .escena-fija {
+          top: 77px;
+          height: calc(100svh - 77px);
+        }
+      }
+    }
+  }
+}
+
+@keyframes cruza-sombra {
+  from {
+    mask-position: 100% 0;
+  }
+  99% {
+    visibility: visible;
+  }
+  to {
+    mask-position: 0% 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes acercar {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes encender {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,7 +246,6 @@
   ::before,
   ::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
