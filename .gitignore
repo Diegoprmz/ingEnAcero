@@ -32,4 +32,10 @@ Thumbs.db
 desktop.ini
 .vscode/*
 !.vscode/extensions.json
-.claude/settings.local.json
+
+# Material interno del negocio y de diseño (no publicar)
+/contexto-web/
+/kit-de-marca/
+/kit-de-marca.zip
+/_to_delete/
+*.mp4
