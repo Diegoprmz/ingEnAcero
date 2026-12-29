@@ -33,7 +33,7 @@ export default function Inicio() {
 
       <Portada />
 
-      <section className="contenedor py-14 md:py-[86px]">
+      <section className="fundido contenedor py-14 md:py-[86px]">
         <h2 className="mb-9 text-center text-[29px] font-bold tracking-tight md:text-[35px]">
           <span className="metal inline-block">Nuestros valores</span>
         </h2>
@@ -47,7 +47,7 @@ export default function Inicio() {
         />
       </section>
 
-      <section className="bg-tarjeta py-10 text-center">
+      <section className="fundido bg-tarjeta py-10 text-center">
         <div className="contenedor">
           <h2 className="text-[22px] font-bold text-oro md:text-[28px]">Confían en nosotros</h2>
           <Clientes />

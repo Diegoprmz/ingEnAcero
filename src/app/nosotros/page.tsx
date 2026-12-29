@@ -29,7 +29,7 @@ export default function Nosotros() {
         texto="Somos fabricantes especializados en equipos de acero inoxidable"
       />
 
-      <section className="contenedor grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+      <section className="fundido contenedor grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div>
           <h2 className={subtitulo}>Nuestra historia</h2>
           <div className="mt-5 space-y-[18px] text-[15px] leading-[25px] text-suave">
@@ -54,7 +54,7 @@ export default function Nosotros() {
         />
       </section>
 
-      <section className="contenedor py-[72px] md:pt-[102px] md:pb-20">
+      <section className="fundido contenedor py-[72px] md:pt-[102px] md:pb-20">
         <h2 className={`${subtitulo} mb-9 text-center`}>Lo que nos distingue</h2>
         <Valores
           valores={[
@@ -72,7 +72,7 @@ export default function Nosotros() {
         />
       </section>
 
-      <section className="bg-tarjeta pt-10 pb-12 md:pt-16">
+      <section className="fundido bg-tarjeta pt-10 pb-12 md:pt-16">
         <div className="contenedor text-center">
           <h2 className={subtitulo}>Nuestro enfoque</h2>
           <ul className="mt-8 grid gap-8 md:grid-cols-3">
