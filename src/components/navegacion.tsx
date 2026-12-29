@@ -31,7 +31,7 @@ export function Navegacion() {
         href={href}
         onClick={cerrar}
         aria-current={ruta === href ? "page" : undefined}
-        className="relative block py-3 text-sm font-semibold transition-colors after:absolute after:bottom-2 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-azul max-lg:after:hidden after:transition-transform after:duration-300 hover:text-azul hover:after:scale-x-100 active:opacity-70 aria-[current=page]:text-azul"
+        className="relative block py-3 text-[15px] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-oro max-lg:after:hidden after:transition-transform after:duration-300 hover:text-oro-claro hover:after:scale-x-100 active:opacity-70 aria-[current=page]:text-oro"
       >
         {texto}
       </Link>
@@ -39,7 +39,7 @@ export function Navegacion() {
   ));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-linea/60 bg-barra">
+    <header className="sticky top-0 z-50 bg-fondo">
       <div className="contenedor flex h-16 items-center justify-between lg:h-[77px]">
         <Link href="/" onClick={cerrar} aria-label={`${negocio.nombre}, inicio`}>
           <Image
@@ -55,7 +55,7 @@ export function Navegacion() {
 
         <nav aria-label="Principal" className="hidden items-center gap-[34px] lg:flex">
           <ul className="flex gap-[34px]">{lista}</ul>
-          <Boton href="/contacto">Solicitar cotización</Boton>
+          <Boton href="/contacto" className="min-h-11">Solicitar cotización</Boton>
         </nav>
 
         <button
@@ -65,7 +65,7 @@ export function Navegacion() {
           aria-controls="menu-movil"
           aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setAbierto(!abierto)}
-          className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center rounded-lg transition hover:bg-white/10 active:scale-90 lg:hidden"
+          className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center transition active:scale-90 lg:hidden"
         >
           {abierto ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
