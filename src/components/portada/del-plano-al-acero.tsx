@@ -51,9 +51,9 @@ export function DelPlanoAlAcero({ plano, acero, className = "" }: Props) {
         {acero}
       </motion.div>
       <motion.div className="pointer-events-none absolute inset-y-0 w-0" style={{ left: izquierda }}>
-        <div className="absolute inset-y-0 -left-10 w-20 bg-[radial-gradient(closest-side,rgb(14_157_245/0.35),transparent)]" />
-        <div className="absolute inset-y-0 -left-px w-0.5 bg-linear-to-b from-transparent via-[#bfe6ff] to-white" />
-        <div className="absolute bottom-[6%] -left-2 size-4 rounded-full bg-white shadow-[0_0_22px_8px_var(--color-azul)]" />
+        <div className="absolute inset-y-0 -left-10 w-20 bg-[radial-gradient(closest-side,rgb(230_190_110/0.4),transparent)]" />
+        <div className="absolute inset-y-0 -left-px w-0.5 bg-linear-to-b from-transparent via-[#f3dca6] to-white" />
+        <div className="absolute bottom-[6%] -left-2 size-4 rounded-full bg-white shadow-[0_0_22px_8px_#d9a441]" />
       </motion.div>
     </div>
   );

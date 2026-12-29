@@ -8,8 +8,8 @@ const PISO = 400;
 
 export function Cocina({ modo }: { modo: Modo }) {
   const acero = modo === "acero";
-  const relleno = (id: string) => (acero ? `url(#${id})` : "#0f1720");
-  const trazo = acero ? "#0b0d0f" : "#58b8f6";
+  const relleno = (id: string) => (acero ? `url(#${id})` : "#14181b");
+  const trazo = acero ? "#0b0d0f" : "#6fa9cf";
 
   const lamina = { fill: relleno("lamina"), stroke: trazo };
   const cubierta = { fill: relleno("cubierta"), stroke: trazo };
@@ -171,13 +171,13 @@ export function Cocina({ modo }: { modo: Modo }) {
           <rect x="334" y="206" width="260" height="108" />
         </g>
       ) : (
-        <g stroke="#f2c94c" fill="none">
+        <g stroke="#e6d3a8" fill="none">
           {/* Cotas sin números: cada pieza se fabrica a la medida */}
           <path d="M900 214H1164M900 206v16M1164 206v16" />
           <path d="M1404 72V400M1396 72h16M1396 400h16" />
           <path d="M328 60H600M328 52v16M600 52v16" />
           <path d="M52 84V400M44 84h16M44 400h16" />
-          <g fill="#f2c94c" stroke="none" fontSize="15" textAnchor="middle">
+          <g fill="#e6d3a8" stroke="none" fontSize="15" textAnchor="middle">
             {/* El lugar cambia para que el corte en reposo no parta el texto */}
             <text x="908" y="206" textAnchor="start" className="md:hidden">a tu medida</text>
             <text x="1064" y="206" className="hidden md:block">a tu medida</text>
