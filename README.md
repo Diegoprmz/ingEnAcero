@@ -14,7 +14,8 @@ Antes de subir cambios: `npm run lint`, `npm run type-check` y `npm run build`.
 ## Dónde se edita cada cosa
 
 - `src/lib/negocio.ts`: teléfono, correo, dirección, horario y menú.
-- `src/lib/catalogo.ts`: categorías y productos. Para ponerle foto a un producto, guarda la imagen en `public/fotos/` y agrega `foto: "/fotos/archivo.jpg"`.
+- `src/lib/catalogo.ts`: categorías y productos.
+- `src/lib/fotos.ts`: qué foto lleva cada producto. Las imágenes están en `src/img/` y hoy son ilustrativas, hechas con IA.
 - `src/app/`: textos de cada página.
 
 ## Formulario
