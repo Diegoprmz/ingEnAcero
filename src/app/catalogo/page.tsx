@@ -23,8 +23,8 @@ export default function Catalogo() {
 
       <div className="contenedor space-y-5">
         {catalogo.map(({ nombre, productos }, i) => (
-          <details key={nombre} open={i === 0} className="group rounded-xl border border-linea bg-tarjeta">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-5 md:px-6">
+          <details key={nombre} open={i === 0} className="fundido group rounded-xl border border-linea bg-tarjeta">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-5 transition-colors hover:bg-white/5 active:bg-white/10 md:px-6">
               <div>
                 <h2 className="text-base font-semibold text-oro md:text-[19px]">{nombre}</h2>
                 <p className="mt-1.5 text-xs text-suave">{productos.length} productos disponibles</p>

@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { buscarProducto } from "@/lib/catalogo";
 import { urlWhatsApp } from "@/lib/negocio";
-import { claseBoton } from "./boton";
+import { BotonEnviar } from "./boton";
 
 const campo =
   "mt-1.5 block w-full rounded-lg border border-linea bg-fondo px-3 py-2.5 text-base font-normal placeholder:text-suave md:text-[13px]";
@@ -68,9 +68,7 @@ export function FormularioCotizacion({ producto }: { producto?: string }) {
           />
         </label>
       </div>
-      <button type="submit" className={`${claseBoton()} mt-3.5 w-full cursor-pointer`}>
-        Enviar solicitud
-      </button>
+      <BotonEnviar className="mt-3.5 w-full">Enviar solicitud</BotonEnviar>
       <p role="status" className="mt-3 text-xs leading-snug text-suave">
         {enlace ? (
           <>
