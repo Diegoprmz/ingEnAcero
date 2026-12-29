@@ -24,16 +24,16 @@ export default function Contacto() {
         titulo="Contacto"
         texto="Medición gratis en CDMX y área metropolitana. Envíos a toda la República (logística con costo fuera del área)."
       />
-      <div className="contenedor pb-16">
-        <div className="mx-auto grid max-w-[960px] items-start gap-6 md:grid-cols-2">
-          <ul className="space-y-4">
+      <div className="contenedor pb-24 md:pb-32">
+        <div className="grid items-start gap-x-16 gap-y-14 border-t border-linea pt-12 md:grid-cols-[1fr_1.2fr] md:pt-16">
+          <ul className="space-y-9">
             {medios.map(({ titulo, texto, href, externo }) => (
-              <li key={titulo} className="rounded-xl border border-linea bg-tarjeta px-[22px] py-[22px]">
-                <h2 className="text-[17px] font-semibold">{titulo}</h2>
+              <li key={titulo}>
+                <h2 className="text-[1.75rem]">{titulo}</h2>
                 <a
                   href={href}
                   {...(externo && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="mt-2 inline-block text-sm leading-snug break-words text-azul hover:underline"
+                  className="mt-2 inline-block max-w-[24rem] text-[17px] leading-snug break-words text-suave underline decoration-linea underline-offset-4 transition-colors hover:text-oro-claro hover:decoration-oro"
                 >
                   {texto}
                 </a>

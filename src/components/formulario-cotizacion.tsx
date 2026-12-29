@@ -7,7 +7,7 @@ import { urlWhatsApp } from "@/lib/negocio";
 import { BotonEnviar } from "./boton";
 
 const campo =
-  "mt-1.5 block w-full rounded-lg border border-linea bg-fondo px-3 py-2.5 text-base font-normal placeholder:text-suave md:text-[13px]";
+  "mt-1 block w-full border-b border-suave/60 bg-transparent py-2.5 text-lg text-texto transition-colors placeholder:text-suave/70 hover:border-suave focus:border-oro focus:outline-none";
 
 /** Lee ?producto= para precargar el mensaje. Debe ir dentro de <Suspense>. */
 export function FormularioConProducto() {
@@ -40,9 +40,9 @@ export function FormularioCotizacion({ producto }: { producto?: string }) {
   }
 
   return (
-    <form onSubmit={enviar} className="rounded-xl border border-linea bg-tarjeta p-6">
-      <h2 className="text-[19px] font-semibold">Solicita tu cotización</h2>
-      <div className="mt-3 space-y-3.5 text-xs font-semibold">
+    <form onSubmit={enviar}>
+      <h2 className="text-[1.75rem]">Solicita tu cotización</h2>
+      <div className="mt-6 space-y-7 text-[15px] text-suave">
         <label className="block">
           Nombre completo *
           <input name="nombre" required pattern=".*\S.*" autoComplete="name" placeholder="Tu nombre" className={campo} />
@@ -68,12 +68,12 @@ export function FormularioCotizacion({ producto }: { producto?: string }) {
           />
         </label>
       </div>
-      <BotonEnviar className="mt-3.5 w-full">Enviar solicitud</BotonEnviar>
-      <p role="status" className="mt-3 text-xs leading-snug text-suave">
+      <BotonEnviar className="mt-8 w-full sm:w-auto">Enviar solicitud</BotonEnviar>
+      <p role="status" className="mt-4 text-[15px] leading-snug text-suave">
         {enlace ? (
           <>
             Falta un paso: envía el mensaje en WhatsApp. ¿No se abrió?{" "}
-            <a href={enlace} target="_blank" rel="noopener noreferrer" className="text-azul underline">
+            <a href={enlace} target="_blank" rel="noopener noreferrer" className="text-oro underline">
               Abrir WhatsApp
             </a>
           </>
