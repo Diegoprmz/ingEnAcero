@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { EncabezadoPagina } from "@/components/encabezado-pagina";
-import { Foto } from "@/components/foto";
 import { Valores } from "@/components/valores";
 
 export const metadata: Metadata = {
@@ -19,8 +18,6 @@ const enfoque = [
   { titulo: "Higiene", texto: "Fácil de limpiar. Cumplimos las normas de COFEPRIS." },
 ];
 
-const subtitulo = "text-[28px] leading-tight font-bold tracking-tight";
-
 export default function Nosotros() {
   return (
     <>
@@ -29,61 +26,51 @@ export default function Nosotros() {
         texto="Somos fabricantes especializados en equipos de acero inoxidable"
       />
 
-      <section className="fundido contenedor grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <h2 className={subtitulo}>Nuestra historia</h2>
-          <div className="mt-5 space-y-[18px] text-[15px] leading-[25px] text-suave">
-            <p>
-              Todo empezó con la idea de crear los mejores muebles de acero inoxidable, hechos a las
-              necesidades de cada persona. El taller nació por 2003.
-            </p>
-            <p>
-              Con el tiempo llegaron proyectos más grandes, privados y residenciales, y trabajos por
-              contrato para el gobierno de Querétaro.
-            </p>
-            <p>
-              Hoy un equipo de más de 10 personas, con ingenieros, operadores y pulidores, equipa a
-              clientes como House Roll y Kabuki Sushi.
-            </p>
-          </div>
+      {/* PENDIENTE: agregar foto de soldadura en el taller cuando exista. */}
+      <section className="sombra contenedor grid gap-x-16 gap-y-8 pt-4 pb-24 md:grid-cols-[1fr_1.5fr] md:pt-8 md:pb-40">
+        <h2 className="titulo-seccion">Nuestra historia</h2>
+        <div className="max-w-[38rem] space-y-6 text-lg leading-relaxed">
+          <p>
+            Todo empezó con la idea de crear los mejores muebles de acero inoxidable, hechos a las
+            necesidades de cada persona. El taller nació por 2003.
+          </p>
+          <p>
+            Con el tiempo llegaron proyectos más grandes, privados y residenciales, y trabajos por
+            contrato para el gobierno de Querétaro.
+          </p>
+          <p>
+            Hoy un equipo de más de 10 personas, con ingenieros, operadores y pulidores, equipa a
+            clientes como House Roll y Kabuki Sushi.
+          </p>
         </div>
-        <Foto
-          descripcion="soldadura en el taller"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="h-[280px] rounded-xl md:h-[460px]"
-        />
       </section>
 
-      <section className="fundido contenedor py-[72px] md:pt-[102px] md:pb-20">
-        <h2 className={`${subtitulo} mb-9 text-center`}>Lo que nos distingue</h2>
-        <Valores
-          valores={[
-            { titulo: "Calidad superior", texto: "Acero inoxidable 304 para durar y resistir." },
-            {
-              titulo: "Personalización total",
-              texto: "Cada pieza se fabrica según las especificaciones del cliente.",
-            },
-            { titulo: "Confianza", texto: "Relaciones duraderas basadas en la transparencia." },
-            {
-              titulo: "Experiencia",
-              texto: "Más de 20 años equipando restaurantes, escuelas y clínicas.",
-            },
-          ]}
-        />
-      </section>
+      <Valores
+        titulo="Lo que nos distingue"
+        valores={[
+          { titulo: "Calidad superior", texto: "Acero inoxidable 304 para durar y resistir." },
+          {
+            titulo: "Personalización total",
+            texto: "Cada pieza se fabrica según las especificaciones del cliente.",
+          },
+          { titulo: "Confianza", texto: "Relaciones duraderas basadas en la transparencia." },
+          {
+            titulo: "Experiencia",
+            texto: "Más de 20 años equipando restaurantes, escuelas y clínicas.",
+          },
+        ]}
+      />
 
-      <section className="fundido bg-tarjeta pt-10 pb-12 md:pt-16">
-        <div className="contenedor text-center">
-          <h2 className={subtitulo}>Nuestro enfoque</h2>
-          <ul className="mt-8 grid gap-8 md:grid-cols-3">
-            {enfoque.map(({ titulo, texto }) => (
-              <li key={titulo}>
-                <h3 className="text-lg font-semibold text-oro">{titulo}</h3>
-                <p className="mt-2 text-sm leading-[18px] text-suave">{texto}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="sombra contenedor py-24 md:py-40">
+        <h2 className="titulo-seccion">Nuestro enfoque</h2>
+        <ul className="mt-10 grid gap-x-12 gap-y-10 md:mt-16 md:grid-cols-3">
+          {enfoque.map(({ titulo, texto }) => (
+            <li key={titulo} className="border-t border-oro pt-5">
+              <h3 className="font-titulo text-[1.75rem] leading-tight font-medium">{titulo}</h3>
+              <p className="mt-3 max-w-[24rem] text-[17px] leading-snug text-suave">{texto}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
