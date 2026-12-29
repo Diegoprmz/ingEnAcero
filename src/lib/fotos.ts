@@ -30,6 +30,7 @@ import tubosApoyo from "@/img/tubos-apoyo-1.jpg";
 import vitrinaCurva from "@/img/vitrina-curva-1.jpg";
 import vitrinaNormal from "@/img/vitrina-normal-1.jpg";
 import escalera3d from "@/img/escalera-3d.jpg";
+import caracol3d from "@/img/escalera-caracol-3d.jpg";
 import trompo3d from "@/img/trompo-3d.jpg";
 
 /**
@@ -68,5 +69,6 @@ export const fotos: Record<string, StaticImageData | undefined> = {
   asador: asadorIndustrial,
   "horno-conveccion": hornoConveccion,
   "escalera-barandales": escalera3d,
+  "escalera-caracol": caracol3d,
   "trompo-pastor": trompo3d,
 };
